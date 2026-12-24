@@ -91,6 +91,7 @@ namespace
 				};
 
 // Headless settings for standalone NGX loaders.
+			// Cleaner UI remains an independent opt-in setting.
 if (given("DLSSG_TO_XEFG_RECOMMENDED") && std::string_view(setting) == "1")
 {
 Plugin::options.directOutput = 2;
