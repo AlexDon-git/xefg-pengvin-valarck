@@ -5,7 +5,7 @@ name: Build
 
 on:
   push:
-    branches: [testing]
+    branches: [testing, pengvin-headless-v11.7]
     paths: [src/**, third_party/**, .gitmodules, dlssg-to-xefg.sln, dlssg-to-xefg.vcxproj, LICENSE]
 
 permissions:

@@ -89,6 +89,31 @@ namespace
 					const DWORD length = GetEnvironmentVariableA(name, setting, sizeof(setting));
 					return length && length < sizeof(setting);
 				};
+
+// Headless settings for standalone NGX loaders.
+if (given("DLSSG_TO_XEFG_RECOMMENDED") && std::string_view(setting) == "1")
+{
+Plugin::options.directOutput = 2;
+Plugin::options.mfgCopies = true;
+Plugin::options.opticalCompose = true;
+Plugin::options.fastWarp = true;
+Plugin::options.fastNetworks = true;
+Plugin::options.skipWaits = true;
+}
+
+const auto toggle = [&](const char* name, std::atomic_bool& option)
+{
+if (given(name))
+option = std::string_view(setting) == "1";
+};
+
+toggle("DLSSG_TO_XEFG_MFG_COPIES", Plugin::options.mfgCopies);
+toggle("DLSSG_TO_XEFG_SKIP_WAITS", Plugin::options.skipWaits);
+toggle("DLSSG_TO_XEFG_OPTICAL_WARP", Plugin::options.opticalCompose);
+toggle("DLSSG_TO_XEFG_REWRITTEN_WARP", Plugin::options.fastWarp);
+toggle("DLSSG_TO_XEFG_FAST_NETWORKS", Plugin::options.fastNetworks);
+toggle("DLSSG_TO_XEFG_CLEAN_UI", Plugin::options.cleanUi);
+
 			if (given("DLSSG_TO_XEFG_SHARE_FLOWS"))
 				Plugin::options.shareFlows = setting[0] != '0';
 			if (given("DLSSG_TO_XEFG_HALF_INPUTS"))
